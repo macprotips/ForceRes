@@ -16,9 +16,9 @@ struct TileStateTests {
                               isSelected: false, isVirtualSupported: true, scaling: .hiDPI)
         #expect(state.isEnabled)
         #expect(!state.isSelected)
-        #expect(state.note == "Display stays sharp")
+        #expect(state.note == nil)
         #expect(state.accessibilityLabel == "1080p, 1920 by 1080")
-        #expect(state.accessibilityValue == "Display stays sharp")
+        #expect(state.accessibilityValue == nil)
         #expect(state.accessibilityHint == "Switches the display to 1080p (1920 × 1080)")
     }
 
@@ -35,7 +35,7 @@ struct TileStateTests {
         let hiDPI = TileState(preset: .hd720, availability: .available(Self.mode1080, exactScaling: false),
                               isSelected: false, isVirtualSupported: true, scaling: .hiDPI)
         #expect(hiDPI.isEnabled)
-        #expect(hiDPI.note == "Display will look less sharp")
+        #expect(hiDPI.note == "Text will look smaller and softer")
         #expect(hiDPI.accessibilityValue == hiDPI.note)
         let lowRes = TileState(preset: .hd720, availability: .available(Self.mode1080, exactScaling: false),
                                isSelected: false, isVirtualSupported: true, scaling: .lowResolution)
@@ -122,13 +122,12 @@ struct TileStateTests {
                                     isSelected: false, isVirtualSupported: true, scaling: .hiDPI)
         let unavailable = TileState(preset: .uhd2160, availability: .needsVirtualDisplay(Self.virtualPlan),
                                     isSelected: false, isVirtualSupported: false, scaling: .hiDPI)
-        let states = [plain, fallback, unsupported, unavailable]
-        #expect(TileState.caption(hovered: nil, states: states) == "Not supported by this display")
-        #expect(TileState.caption(hovered: fallback, states: states) == "Display will look less sharp")
-        #expect(TileState.caption(hovered: unavailable, states: states) == "Not available on this Mac")
-        // A native tile has its own note, so hovering it never shows another tile's.
-        #expect(TileState.caption(hovered: plain, states: states) == "Display stays sharp")
-        #expect(TileState.caption(hovered: nil, states: [plain, fallback]) == "")
+        // Nothing hovered leaves the caption blank, even with a dimmed tile in the row.
+        #expect(TileState.caption(hovered: nil) == "")
+        #expect(TileState.caption(hovered: unsupported) == "Not supported by this display")
+        #expect(TileState.caption(hovered: fallback) == "Text will look smaller and softer")
+        #expect(TileState.caption(hovered: unavailable) == "Not available on this Mac")
+        #expect(TileState.caption(hovered: plain) == "")
     }
 }
 
@@ -140,14 +139,14 @@ struct TileStateFixtureTests {
         let h = Harness(displays: [try Fixtures.display(.m4OdysseyG80SD)])
         let d = h.display
         let hd = h.model.tileState(.hd720, for: d)
-        #expect(hd.isEnabled && !hd.isSelected && hd.note == "Display stays sharp")
+        #expect(hd.isEnabled && !hd.isSelected && hd.note == nil)
         let full = h.model.tileState(.fullHD1080, for: d)
-        #expect(full.isEnabled && !full.isSelected && full.note == "Display stays sharp")
+        #expect(full.isEnabled && !full.isSelected && full.note == nil)
         let qhd = h.model.tileState(.qhd1440, for: d)
-        #expect(qhd.isEnabled && qhd.isSelected && qhd.note == "Display stays sharp")
+        #expect(qhd.isEnabled && qhd.isSelected && qhd.note == nil)
         let uhd = h.model.tileState(.uhd2160, for: d)
         #expect(uhd.isEnabled && !uhd.isSelected)
-        #expect(uhd.note == "Display will look less sharp")
+        #expect(uhd.note == "Text will look smaller and softer")
     }
 
     @Test func odysseyLowResolution() throws {
@@ -181,9 +180,9 @@ struct TileStateFixtureTests {
         let h = Harness(displays: [try Fixtures.display(.external1080p)])
         let d = h.display
         let hd = h.model.tileState(.hd720, for: d)
-        #expect(hd.isEnabled && !hd.isSelected && hd.note == "Display will look less sharp")
+        #expect(hd.isEnabled && !hd.isSelected && hd.note == "Text will look smaller and softer")
         let full = h.model.tileState(.fullHD1080, for: d)
-        #expect(full.isEnabled && full.isSelected && full.note == "Display will look less sharp")
+        #expect(full.isEnabled && full.isSelected && full.note == "Text will look smaller and softer")
         for preset in [ResolutionPreset.qhd1440, .uhd2160] {
             let state = h.model.tileState(preset, for: d)
             #expect(!state.isEnabled, "\(preset) does not fit a 1920x1080 panel")

@@ -41,8 +41,8 @@ struct TileState: Equatable, Sendable {
         case .available(_, let exact):
             isEnabled = true
             switch (scaling, exact) {
-            case (.hiDPI, true): note = "Display stays sharp"
-            case (.hiDPI, false): note = "Display will look less sharp"
+            case (.hiDPI, true): note = nil  // The normal case has no catch to warn about.
+            case (.hiDPI, false): note = "Text will look smaller and softer"
             case (.lowResolution, true): note = "Shown at low resolution"
             case (.lowResolution, false): note = "No 1x variant on this display; uses the HiDPI mode"
             }
@@ -75,10 +75,8 @@ struct TileState: Equatable, Sendable {
     }
 
     /// The caption under the tile row: the hovered tile's note, else the refresh-rate fallback
-    /// note, else the first disabled tile's note, else empty.
-    static func caption(hovered: TileState?, refreshNote: String? = nil, states: [TileState]) -> String {
-        if let note = hovered?.note { return note }
-        if let refreshNote { return refreshNote }
-        return states.first { !$0.isEnabled }?.note ?? ""
+    /// note, else empty.
+    static func caption(hovered: TileState?, refreshNote: String? = nil) -> String {
+        hovered?.note ?? refreshNote ?? ""
     }
 }

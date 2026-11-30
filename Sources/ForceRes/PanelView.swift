@@ -181,9 +181,8 @@ struct PanelView: View {
     /// in full as a tooltip. Hidden from VoiceOver: every string it can show is already exposed
     /// on the control it describes (the tiles' values, the refresh control's hint).
     private func caption(refreshState: RefreshControlState?) -> some View {
-        let states = tileStates
-        let hovered = states.first { $0.preset == hoveredPreset }?.state
-        let text = hoveringDefault ? (defaultTile?.note ?? "") : TileState.caption(hovered: hovered, refreshNote: refreshState?.caption, states: states.map(\.state))
+        let hovered = tileStates.first { $0.preset == hoveredPreset }?.state
+        let text = hoveringDefault ? (defaultTile?.note ?? "") : TileState.caption(hovered: hovered, refreshNote: refreshState?.caption)
         return Text(text)
             .font(.system(size: PanelMetrics.captionSize))
             .foregroundStyle(Color(nsColor: .secondaryLabelColor))

@@ -206,8 +206,7 @@ struct RefreshSelectTests {
         // The caption reaches the panel through the control state once the control is enabled again.
         let state = h.model.refreshControlState(for: h.display)
         #expect(state.isEnabled && state.caption == "30 Hertz isn't available at 1080p; using the highest rate")
-        let states = h.model.presets(for: h.display).map { h.model.tileState($0, for: h.display) }
-        #expect(TileState.caption(hovered: nil, refreshNote: state.caption, states: states)
+        #expect(TileState.caption(hovered: nil, refreshNote: state.caption)
             == "30 Hertz isn't available at 1080p; using the highest rate")
         // The saved rate is kept for the next family that offers it.
         #expect(h.store.choice(forDisplayID: odyssey.id)?.refresh == .fixed(hertz: 30))
@@ -587,8 +586,8 @@ struct RefreshPureTests {
     }
 
     @Test func captionPrefersHoverThenTheRefreshNote() {
-        #expect(TileState.caption(hovered: nil, refreshNote: "note", states: []) == "note")
-        #expect(TileState.caption(hovered: nil, refreshNote: nil, states: []) == "")
+        #expect(TileState.caption(hovered: nil, refreshNote: "note") == "note")
+        #expect(TileState.caption(hovered: nil, refreshNote: nil) == "")
     }
 
     @Test func statusIconIgnoresTheRefreshPreference() {
