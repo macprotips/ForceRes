@@ -1,8 +1,8 @@
 # ForceRes
 
-A menu bar app that runs a MacBook's built-in display at 720p, 1080p, 1440p or 4K.
+A menu bar app that runs a MacBook's built-in display at 720p, 1080p or 1440p, and external displays up to 4K.
 
-macOS only offers a MacBook screen a few scaled sizes, none of them a standard resolution. ForceRes sets an exact one, which is useful for screen recording, streaming, presenting and games. It works on external displays too.
+macOS only offers a MacBook screen a few scaled sizes, and most standard resolutions are missing. ForceRes sets an exact one, which is useful for screen recording, streaming, presenting and games.
 
 <img src="docs/panel.png" width="420" alt="The ForceRes panel">
 
