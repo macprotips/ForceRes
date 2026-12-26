@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ForceRes Pro</title>
+<meta name="description" content="Everything in ForceRes, plus sizes of your own. Coming soon.">
+<meta property="og:title" content="ForceRes Pro">
+<meta property="og:description" content="Everything in ForceRes, plus sizes of your own. Coming soon.">
+<meta property="og:image" content="https://macprotips.github.io/ForceRes/share-pro.png">
+<meta property="og:url" content="https://macprotips.github.io/ForceRes/pro.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="favicon-pro.png">
+<link rel="stylesheet" href="desktop.css">
+</head>
+<body class="still">
+<nav class="bar" aria-label="ForceRes Pro">
+  <b>ForceRes Pro</b>
+  <a href="index.html">ForceRes</a>
+  <button class="menu" id="menu" type="button" aria-label="ForceRes Pro panel" aria-expanded="true" aria-controls="panel"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3.5 2H14.5A2.5 2.5 0 0 1 17 4.5V10.5A2.5 2.5 0 0 1 14.5 13H3.5A2.5 2.5 0 0 1 1 10.5V4.5A2.5 2.5 0 0 1 3.5 2Z M4 5H7V6H5V8H4Z M14 10H11V9H13V7H14Z"/><path d="M8 13h2v2H8zM5.5 15h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1z"/></svg></button>
+  <time id="clock"></time>
+</nav>
+
+<main class="desk">
+  <div class="window" id="window">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="about">
+      <img src="icon-pro.png" width="124" height="124" alt="">
+      <h1>ForceRes Pro</h1>
+      <p class="intro">Everything in ForceRes, plus sizes of your own.</p>
+      <p class="soon">Coming soon</p>
+      <p class="req">macOS 15 or later, Apple silicon. <a href="index.html">ForceRes is free.</a></p>
+      <ul>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Add custom sizes. Try it here.</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.4v4.4H2.5zM9.1 2.5h4.4v4.4H9.1zM2.5 9.1h4.4v4.4H2.5zM9.1 9.1h4.4v4.4H9.1z"/></svg>Give an app its own size.</li>
+        <li class="amber"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h5.4M11.4 5H14M2 11h2.6M8.6 11H14"/><circle cx="9.4" cy="5" r="1.9"/><circle cx="6.6" cy="11" r="1.9"/></svg>See your sizes in System Settings.</li>
+      </ul>
+    </div>
+    <footer>MacProTips Apps</footer>
+  </div>
+</main>
+
+<section class="panel" id="panel" aria-label="ForceRes Pro panel">
+  <h2>Your Display</h2>
+  <output id="now">1920 × 1080</output>
+  <div class="sizes" id="sizes">
+    <button class="size size-choice" type="button" data-w="1280" data-h="720" aria-pressed="false"><span class="pic" style="--w:73.4%;--h:67.2%"><i></i></span><span>720p</span></button>
+    <button class="size size-choice" type="button" data-w="1920" data-h="1080" aria-pressed="true"><span class="pic" style="--w:49%;--h:44.8%"><i></i></span><span>1080p</span></button>
+    <button class="size size-choice" type="button" data-w="2560" data-h="1440" aria-pressed="false"><span class="pic" style="--w:36.7%;--h:33.6%"><i></i></span><span>1440p</span></button>
+    <button class="size size-choice" type="button" data-w="3840" data-h="2160" aria-pressed="false"><span class="pic" style="--w:24.5%;--h:22.4%"><i></i></span><span>4K</span></button>
+  </div>
+  <div class="custom" id="custom">
+    <button class="size-choice chip" type="button" data-w="1600" data-h="900" aria-pressed="false">1600 × 900</button>
+    <button class="size-choice chip" type="button" data-w="2304" data-h="1296" aria-pressed="false">2304 × 1296</button>
+    <button class="size-choice chip" type="button" data-w="3008" data-h="1692" aria-pressed="false">3008 × 1692</button>
+    <button class="more" id="more" type="button" aria-label="Add a custom size" aria-expanded="false" aria-controls="new"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+  </div>
+  <form class="new" id="new" hidden>
+    <input id="width" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Width" aria-label="Width">
+    <span aria-hidden="true">×</span>
+    <input id="height" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Height" aria-label="Height">
+    <button type="submit" disabled>Add</button>
+  </form>
+  <button class="back" id="back" type="button" hidden>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3v3.6h3.6M3.4 6.4A5.4 5.4 0 1 1 2.8 9.6"/></svg>
+    Default Resolution <span>1920 × 1080</span>
+  </button>
+</section>
+
+<script src="desktop.js"></script>
+</body>
+</html>

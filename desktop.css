@@ -1,0 +1,111 @@
+/* Each page is a Mac desktop: a menu bar, one window, and the ForceRes panel. Choosing a size
+   scales the menu bar and the window the way the app scales a display. */
+:root {
+  color-scheme: dark;
+  --fg: #f5f5f7; --muted: #a6a6ad; --line: rgb(255 255 255 / .11); --blue: #1f7bff;
+  --bar: rgb(28 28 31 / .55); --glass: rgb(58 58 64 / .5); --glass-edge: rgb(255 255 255 / .16);
+  --fill: rgb(255 255 255 / .09); --fill-hover: rgb(255 255 255 / .16);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--fg); font: 17px/1.5 var(--font); -webkit-font-smoothing: antialiased;
+  background: #000; overflow-x: hidden }
+/* Its own fixed layer: phones resize a fixed background as their toolbars come and go. */
+body::before { content: ""; position: fixed; z-index: -1; inset: 0; height: 100lvh;
+  background: radial-gradient(90% 75% at 50% 100%, rgb(120 122 134 / .34), #0000 70%), linear-gradient(#000 8%, #131315 55%, #2c2c31) }
+a { color: inherit }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+
+/* Menu bar */
+.bar { position: fixed; z-index: 3; inset: 0 0 auto; height: calc(34px * var(--ui)); background: var(--bar);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
+  display: flex; align-items: center; gap: calc(20px * var(--ui)); padding: 0 calc(18px * var(--ui)); font-size: calc(14.5px * var(--ui)); white-space: nowrap;
+  transition: height var(--t), font-size var(--t), gap var(--t), padding var(--t) }
+.bar a { text-decoration: none; border-radius: 5px }
+.bar a:hover { opacity: .65 }
+.bar b { font-weight: 700 }
+.bar .menu { margin-left: auto; height: 82%; padding: 0 calc(9px * var(--ui)); border-radius: calc(6px * var(--ui)); display: grid; place-items: center }
+.bar .menu:hover, .bar .menu[aria-expanded="true"] { background: var(--fill-hover) }
+.bar svg { height: calc(17px * var(--ui)); width: auto; display: block; transition: height var(--t) }
+.bar time { font-variant-numeric: tabular-nums }
+
+/* Window */
+.desk { position: fixed; inset: calc(34px * var(--ui)) 508px 0 0; display: grid; place-items: center }
+.window { width: 560px; flex: none; background: linear-gradient(#2b2b2f, #1a1a1d); border-radius: 18px; overflow: hidden; transform: scale(var(--s)); transition: transform var(--t);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), inset 0 1px 0 rgb(255 255 255 / .12), 0 0 0 .5px #000, 0 34px 80px rgb(0 0 0 / .65) }
+.lights { display: flex; gap: 9px; padding: 17px 18px 0 }
+.lights i { width: 13px; height: 13px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .18) }
+.lights i + i { background: #febc2e } .lights i + i + i { background: #28c840 }
+.about { padding: 6px 48px 26px; text-align: center }
+.about > img { width: 124px; height: 124px; display: block; margin: 0 auto 2px }
+h1 { font-size: 38px; line-height: 1.1; letter-spacing: -.022em; margin: 0; display: inline-flex; align-items: center; gap: 11px }
+.beta { font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px }
+p { margin: 0; text-wrap: balance }
+.intro { font-size: 19px; line-height: 1.42; margin: 12px 0 20px }
+.download { display: inline-block; font-weight: 600; font-size: 18px; color: #fff; text-decoration: none; padding: 12px 30px; border-radius: 99px;
+  background: linear-gradient(#3390ff, #0a63ea); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 5px 16px rgb(10 100 235 / .35); transition: transform .15s, filter .15s }
+.download:hover { filter: brightness(1.07) } .download:active { transform: scale(.97) }
+.req { font-size: 14px; color: var(--muted); margin-top: 11px }
+ul { list-style: none; margin: 24px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); text-align: left; font-size: 16.5px }
+li { display: flex; align-items: center; gap: 13px; line-height: 1.35 }
+li + li { margin-top: 12px }
+li svg, .back svg { flex: none; width: 30px; height: 30px; padding: 7px; border-radius: 8px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  background: linear-gradient(#57a6ff, #1c6ff0); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3) }
+li:nth-child(2) svg { background: linear-gradient(#8f86ff, #5a4fe6) }
+.soon { display: inline-block; font-size: 17px; font-weight: 600; color: var(--muted); border: 1px solid rgb(255 255 255 / .2); border-radius: 99px; padding: 8px 20px }
+.req a { white-space: nowrap }
+li.amber svg { background: linear-gradient(#ffb25c, #f5803a) }
+footer { font-size: 14px; color: var(--muted); padding: 13px 48px; border-top: 1px solid var(--line); text-align: center }
+
+/* Panel, drawn to the app's own measurements */
+.panel { position: fixed; z-index: 2; top: calc(34px * var(--ui) + 10px); right: 24px; width: 484px; padding: 18px; border-radius: 28px; background: var(--glass);
+  -webkit-backdrop-filter: blur(44px) saturate(1.7); backdrop-filter: blur(44px) saturate(1.7);
+  box-shadow: inset 0 0 0 1px var(--glass-edge), 0 24px 60px rgb(0 0 0 / .5); transition: top var(--t), opacity .16s, scale .16s; transform-origin: 80% 0 }
+.panel.closed { opacity: 0; scale: .97; pointer-events: none; visibility: hidden; transition: top var(--t), opacity .16s, scale .16s, visibility 0s .16s }
+h2 { font-size: 22px; line-height: 1.25; margin: 0 }
+.panel output { display: block; font-size: 14.5px; color: var(--muted); font-variant-numeric: tabular-nums }
+.sizes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-top: 18px }
+.size { font-weight: 600; font-size: 15px; border-radius: 15px; outline-offset: 7px; transition: transform .16s }
+.size:hover { transform: scale(1.035) } .size:active { transform: scale(.97) }
+.pic { display: block; position: relative; overflow: hidden; aspect-ratio: 102 / 64; border-radius: 11px; background: linear-gradient(#0c0c0e, #35363d 55%, #6f707b); box-shadow: 0 3px 10px rgb(0 0 0 / .35) }
+.pic::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: rgb(255 255 255 / .3) }
+.pic i { position: absolute; left: 50%; top: 52%; translate: -50% -50%; width: var(--w); height: var(--h); border-radius: 2.5px; box-shadow: 0 2px 6px rgb(0 0 0 / .35);
+  background: linear-gradient(#d9dade 0 13%, #0000 13%), linear-gradient(90deg, #e6e7ea 0 24%, #fff 24%) }
+.pic i::after { content: ""; position: absolute; left: 33%; right: 14%; top: 33%; height: 42%;
+  background: linear-gradient(#55565c, #55565c) 0 0 / 55% 26% no-repeat, linear-gradient(#a9aab0, #a9aab0) 0 60% / 100% 17% no-repeat, linear-gradient(#a9aab0, #a9aab0) 0 100% / 74% 17% no-repeat }
+.size span:last-child { display: inline-block; margin-top: 12px; padding: 3px 11px; border-radius: 99px }
+.size[aria-pressed="true"] .pic { outline: 3px solid var(--blue); outline-offset: 4px }
+.size[aria-pressed="true"] span:last-child { background: var(--blue); color: #fff }
+.back { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 18px; height: 48px; padding: 0 13px; border-radius: 16px; background: var(--fill); font-size: 15px; font-weight: 500 }
+.back:hover { background: var(--fill-hover) }
+.back span { margin-left: auto; color: var(--muted); font-weight: 400 }
+
+/* Sizes of your own (Pro) */
+.custom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 42px; gap: 8px; margin-top: 16px }
+.chip, .more { height: 42px; border-radius: 99px; background: var(--fill); font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap }
+.chip:hover, .more:hover, .more[aria-expanded="true"] { background: var(--fill-hover) }
+.chip[aria-pressed="true"] { background: var(--blue) }
+.more { display: grid; place-items: center }
+.more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round }
+.new { display: flex; align-items: center; gap: 9px; margin-top: 10px }
+.new input { width: 100%; min-width: 0; height: 42px; border: 0; border-radius: 12px; background: rgb(0 0 0 / .32); box-shadow: inset 0 0 0 1px var(--glass-edge); color: inherit; font: 500 16px var(--font); text-align: center; font-variant-numeric: tabular-nums }
+.new input::placeholder { color: #8d8d95 }
+.new button { flex: none; height: 42px; padding: 0 22px; border-radius: 99px; background: var(--blue); color: #fff; font-weight: 600; font-size: 15px }
+.new button:disabled { background: var(--fill); color: #8d8d95; cursor: default }
+
+/* Narrow screens: the window, then the panel */
+@media (max-width: 1080px) {
+  .desk { position: static; display: block; padding: calc(34px * var(--ui) + 22px) 16px 0 }
+  .window { width: min(560px, 100%); margin: 0 auto }
+  .panel { position: static; width: min(484px, 100% - 32px); margin: 22px auto 32px } .panel.closed { display: none }
+}
+@media (max-width: 480px) {
+  .bar a.wide { display: none }
+  .about { padding: 4px 24px 24px } .about > img { width: 108px; height: 108px } footer { padding: 13px 24px }
+  .panel { padding: 16px; border-radius: 24px } .chip { font-size: 13px } .custom { gap: 6px } .sizes { gap: 10px } .size { font-size: 14px } .size span:last-child { padding: 3px 8px }
+}
+:root { --s: 1; --ui: 1; --t: .5s cubic-bezier(.3, 1.25, .4, 1) }
+.still { --t: 0s }
+@media (prefers-reduced-motion: reduce) { :root { --t: 0s } .panel, .size, .download { transition: none !important } }
